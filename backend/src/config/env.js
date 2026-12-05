@@ -31,6 +31,9 @@ const env = {
   nodeEnv: process.env.NODE_ENV || "development",
 
   port: Number(process.env.PORT || 5000),
+  backendUrl:
+    process.env.BACKEND_URL || `http://localhost:${process.env.PORT || 5000}`,
+
 
   // Frontend and backend deployment URLs
   frontendUrl:
@@ -42,6 +45,10 @@ const env = {
   databaseUrl: process.env.DATABASE_URL,
 
   jwtSecret: process.env.JWT_SECRET,
+
+  // Vercel production frontend; can be overridden in Render.
+  frontendUrl:
+    process.env.FRONTEND_URL || "https://artisan-ai-xi.vercel.app",
 
   aiProvider: process.env.AI_PROVIDER || "",
 
